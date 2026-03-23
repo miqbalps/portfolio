@@ -52,7 +52,7 @@ export function DotPattern({
   const containerRef = useRef<HTMLDivElement>(null)
   const dotsRef = useRef<Dot[]>([])
   const mouseRef = useRef({ x: -1000, y: -1000 })
-  const animationRef = useRef<number>()
+  const animationRef = useRef<number | null>(null)
   const startTimeRef = useRef(Date.now())
 
   const baseRgb = useMemo(() => hexToRgb(baseColor), [baseColor])
@@ -180,7 +180,7 @@ export function DotPattern({
   useEffect(() => {
     animationRef.current = requestAnimationFrame(draw)
     return () => {
-      if (animationRef.current) cancelAnimationFrame(animationRef.current)
+      if (animationRef.current != null) cancelAnimationFrame(animationRef.current)
     }
   }, [draw])
 
