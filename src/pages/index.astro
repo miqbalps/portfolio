@@ -14,48 +14,20 @@ const blog = await getRecentPosts(SITE.featuredPostCount)
   <PageHead slot="head" title="Home" />
   <section class="rounded-lg border">
     <div class="flex flex-col space-y-1.5 p-6">
-      <h3 class="text-3xl leading-none font-medium">er·u·dite</h3>
+      <h3 class="text-2xl leading-none font-medium">Hi, I'm Pasha.</h3>
       <p class="text-muted-foreground text-sm">
-        /ˈer(y)əˌdīt/ &bull; <span class="font-medium">adjective</span>
+        <Link href="https://github.com/miqbalps" external underline>
+          @miqbalps
+        </Link>
+        (⌐■_■)
       </p>
     </div>
     <div class="p-6 pt-0">
       <p class="text-muted-foreground mb-2 text-sm">
-        astro-erudite is an opinionated, unstyled static blogging template built
-        with <Link
-          href="https://astro.build"
-          class="text-foreground"
-          external
-          underline>Astro</Link
-        >, <Link
-          href="https://tailwindcss.com"
-          class="text-foreground"
-          external
-          underline>Tailwind</Link
-        >, and <Link
-          href="https://ui.shadcn.com"
-          class="text-foreground"
-          external
-          underline>shadcn/ui</Link
-        >. Extraordinarily loosely based on the <Link
-          href="https://astro-micro.vercel.app/"
-          class="text-foreground"
-          external
-          underline>Astro Micro</Link
-        > theme.
+        I'm a undergraduate who specializes in front-end and back-end development with a passion for creating efficient and user-friendly web applications. 
       </p>
       <p class="text-muted-foreground text-sm">
-        To use this template, check out the <Link
-          href="https://github.com/jktrn/astro-erudite"
-          class="text-foreground"
-          underline
-          external>GitHub</Link
-        > repository. To learn more about why this template exists, read this blog
-        post: <Link
-          href="/blog/the-state-of-static-blogs"
-          class="text-foreground"
-          underline>The State of Static Blogs in 2024</Link
-        >.
+        This is my personal website where I showcase my stuff and share my thoughts on web development. For more about me, check out the <Link href="/about" underline>About page</Link>.
       </p>
     </div>
   </section>
@@ -71,15 +43,20 @@ const blog = await getRecentPosts(SITE.featuredPostCount)
       }
     </ul>
     <div class="flex justify-center">
-      <Link
-        href="/blog"
-        class={buttonVariants({ variant: 'ghost' }) + ' group'}
-      >
-        See all posts <span
-          class="ml-1.5 transition-transform group-hover:translate-x-1"
-          >&rarr;</span
-        >
-      </Link>
+      {
+        blog.length > 0 ? (
+          <Link
+            href="/blog"
+            class={buttonVariants({ variant: 'outline' })}
+          >
+            View all posts
+          </Link>
+        ) : (
+          <p class="text-muted-foreground">
+            No posts yet.
+          </p>
+        )  
+      }
     </div>
   </section>
 </Layout>

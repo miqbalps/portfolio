@@ -1,12 +1,17 @@
 ---
+import AuthorCard from '@/components/author-card.astro'
 import Breadcrumbs from '@/components/breadcrumbs.astro'
-import Link from '@/components/link.astro'
 import PageHead from '@/components/page-head.astro'
-import ProjectCard from '@/components/project-card.astro'
 import Layout from '@/layouts/layout.astro'
-import { getAllProjects } from '@/lib/data-utils'
+import { Content } from '../content/about.mdx'
+import { getAllAuthors } from '@/lib/data-utils'
 
-const projects = await getAllProjects()
+const AUTHOR_NAME = 'miqbalps'
+
+const authors = await getAllAuthors()
+const author = authors.find(
+  (a) => a.data.name.toLowerCase() === AUTHOR_NAME.toLowerCase(),
+)
 ---
 
 <Layout class="max-w-3xl">
@@ -15,32 +20,16 @@ const projects = await getAllProjects()
 
   <section>
     <div class="min-w-full">
-      <div class="prose mb-8">
-        <p class="mt-0">
-          astro-erudite is an opinionated, unstyled static blogging template
-          that prioritizes simplicity and performance, built with <Link
-            href="https://astro.build"
-            external
-            underline>Astro</Link
-          >, <Link href="https://tailwindcss.com" external underline
-            >Tailwind</Link
-          >, and <Link href="https://ui.shadcn.com" external underline
-            >shadcn/ui</Link
-          >. It provides a clean foundation for your content while being
-          extremely easy to customize.
+      {author ? (
+        <AuthorCard author={author} />
+      ) : (
+        <p class="text-muted-foreground text-center">
+          No author found.
         </p>
-        <p>
-          To learn more about the philosophy behind this template, check out the
-          following blog post: <Link
-            href="/blog/the-state-of-static-blogs"
-            underline>The State of Static Blogs in 2024</Link
-          >.
-        </p>
-      </div>
+      )}
 
-      <h2 class="mb-4 text-2xl font-medium">Example Projects Listing</h2>
-      <div class="flex flex-col gap-4">
-        {projects.map((project) => <ProjectCard project={project} />)}
+      <div class="prose text-sm mb-8 mt-6">
+        <Content />
       </div>
     </div>
   </section>

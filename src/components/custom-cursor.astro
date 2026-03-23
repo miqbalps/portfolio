@@ -1,0 +1,86 @@
+<div class="cursor">
+  <div class="cursor__ball cursor__ball--big">
+    <svg height="30" width="30">
+      <circle cx="15" cy="15" r="12"></circle>
+    </svg>
+  </div>
+
+  <div class="cursor__ball cursor__ball--small">
+    <svg height="10" width="10">
+      <circle cx="5" cy="5" r="4"></circle>
+    </svg>
+  </div>
+</div>
+
+<style>
+body, a, button {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: difference;
+  z-index: 9999;
+}
+
+.cursor__ball {
+  position: absolute;
+  top: 0;
+  left: 0;
+  mix-blend-mode: difference;
+  opacity: 0;
+}
+
+.cursor__ball circle {
+  fill: white;
+}
+</style>
+
+<script>
+import gsap from "gsap";
+
+function initCursor() {
+  const bigBall = document.querySelector(".cursor__ball--big");
+  const smallBall = document.querySelector(".cursor__ball--small");
+  const hoverables = document.querySelectorAll("a, button, .hoverable");
+  let initialized = false;
+
+  document.addEventListener("mousemove", (e) => {
+    if (!initialized) {
+      gsap.set(bigBall, { opacity: 1 });
+      gsap.set(bigBall, { x: e.clientX - 15, y: e.clientY - 15 });
+      gsap.set(smallBall, { opacity: 1 });
+      gsap.set(smallBall, { x: e.clientX - 5, y: e.clientY - 5 });
+
+      initialized = true;
+      return;
+    }
+
+    gsap.to(bigBall, {
+      duration: 0.4,
+      x: e.clientX - 15,
+      y: e.clientY - 15
+    });
+
+    gsap.to(smallBall, {
+      duration: 0.1,
+      x: e.clientX - 5,
+      y: e.clientY - 5
+    });
+  });
+  hoverables.forEach((el) => {
+    el.addEventListener("mouseenter", () => {
+      gsap.to(bigBall, { duration: 0.3, scale: 1.5 });
+    });
+    el.addEventListener("mouseleave", () => {
+      gsap.to(bigBall, { duration: 0.3, scale: 1 });
+    });
+  });
+};
+
+window.addEventListener("load", initCursor)
+document.addEventListener("astro:page-load", initCursor)
+</script>

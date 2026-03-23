@@ -1,42 +1,42 @@
 import type { IconMap, SocialLink, Site } from '@/types'
 
 export const SITE: Site = {
-  title: 'astro-erudite',
+  title: 'Pasha',
   description:
-    'astro-erudite is a opinionated, unstyled blogging template—built with Astro, Tailwind, and shadcn/ui.',
-  href: 'https://astro-erudite.vercel.app',
-  author: 'jktrn',
-  locale: 'en-US',
+    'a personal website for Muhammad Iqbal Pasha. Made by using the astro-erudite template, unstyled blogging template—built with Astro, Tailwind, and shadcn/ui.',
+  href: 'https://pssha.vercel.app',
+  author: 'Pasha',
+  locale: 'id-ID',
   featuredPostCount: 2,
   postsPerPage: 3,
 }
 
 export const NAV_LINKS: SocialLink[] = [
   {
-    href: '/blog',
-    label: 'blog',
+    href: '/',
+    label: 'home/',
   },
   {
-    href: '/authors',
-    label: 'authors',
+    href: '/work',
+    label: 'work/',
   },
   {
     href: '/about',
-    label: 'about',
+    label: 'about/',
   },
 ]
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
-    href: 'https://github.com/jktrn',
+    href: 'https://github.com/miqbalps',
     label: 'GitHub',
   },
   {
-    href: 'https://twitter.com/enscry',
-    label: 'Twitter',
+    href: 'https://www.linkedin.com/in/iqbalpasha',
+    label: 'LinkedIn',
   },
   {
-    href: 'mailto:jason@enscribe.dev',
+    href: 'mailto:iqbalpasha.me@gmail.com',
     label: 'Email',
   },
   {

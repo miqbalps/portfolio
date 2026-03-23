@@ -1,0 +1,52 @@
+---
+import { cn } from '@/lib/utils'
+import { Particles } from '@/components/ui/particles'
+import { DotPattern } from '@/components/ui/dot-pattern'
+import { ConstellationBackground } from '@/components/ui/constellation'
+import { GridPattern } from '@/components/ui/grid-pattern'
+
+type Variant = 'particles' | 'dots' | 'constellation' | 'grid'
+
+interface Props {
+  class?: string
+  variant?: Variant
+  quantity?: number
+  color?: string
+}
+
+const {
+  class: className,
+  variant = 'particles',
+  quantity = 80,
+  color = '#ffffff',
+} = Astro.props
+---
+
+{variant === 'particles' && (
+  <Particles
+    client:only="react"
+    quantity={quantity}
+    color={color}
+    className={cn('pointer-events-none fixed inset-0 -z-50 overflow-hidden bg-transparent', className)}
+  />
+)}
+
+{variant === 'dots' && (
+  <DotPattern
+    client:only="react"
+    className={cn('pointer-events-none fixed inset-0 -z-50 overflow-hidden bg-transparent', className)}
+  />
+)}
+
+{variant === 'constellation' && (
+  <ConstellationBackground
+    client:only="react"
+    className={cn('pointer-events-none fixed inset-0 -z-50 overflow-hidden bg-transparent', className)}
+  />
+)}
+
+{variant === 'grid' && (
+  <div class={cn('pointer-events-none fixed inset-0 -z-50 overflow-hidden', className)}>
+    <GridPattern className="absolute inset-0" />
+  </div>
+)}

@@ -2,6 +2,8 @@
 import '@/styles/global.css'
 import '@/styles/typography.css'
 
+import Background from '@/components/background.astro'
+import CustomCursor from '@/components/custom-cursor.astro'
 import Footer from '@/components/footer.astro'
 import Head from '@/components/head.astro'
 import Header from '@/components/header.astro'
@@ -23,7 +25,9 @@ const { class: className } = Astro.props
   <Head>
     <slot name="head" />
   </Head>
-  <body class="flex h-fit min-h-screen flex-col gap-y-6 font-sans">
+  <body class="flex h-fit min-h-screen flex-col gap-y-6 font-mono">
+    <Background variant="particles" color="#000000" class="block max-h-screen" />
+    <Background variant="particles" color="#ffffff" class="hidden dark:block" />
     <header
       class="bg-background/50 sticky top-0 z-50 divide-y backdrop-blur-sm xl:divide-none"
     >
@@ -37,5 +41,6 @@ const { class: className } = Astro.props
       <slot />
     </main>
     <Footer />
+    <CustomCursor />
   </body>
 </html>
