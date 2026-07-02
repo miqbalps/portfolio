@@ -1,0 +1,284 @@
+---
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  discordId: string
+}
+
+const { discordId } = Astro.props
+---
+
+<div 
+  id="spotify-presence" 
+  data-discord-id={discordId}
+  class="relative w-full rounded-2xl border border-border bg-card p-3 shadow-sm transition-all duration-300 hover:border-green-500/40 hover:shadow-[0_0_20px_-3px_rgba(34,197,94,0.15)] group font-mono overflow-hidden"
+>
+  <Icon name="simple-icons:spotify" class="absolute top-3.5 right-4 size-5 text-[#1ED760] transition-transform duration-500 group-hover:rotate-[360deg]" />
+
+  <div class="absolute right-14 bottom-0 pointer-events-none w-16 h-20 select-none opacity-20 group-hover:opacity-35 transition-opacity duration-300">
+    <svg viewBox="0 0 100 120" class="size-full">
+      <path d="M 5 95 Q 35 75 75 90 M 5 100 Q 35 80 75 95 M 5 105 Q 35 85 75 100" fill="none" stroke="currentColor" stroke-width="0.7" class="text-muted-foreground/30" />
+      <circle cx="20" cy="83" r="2.5" fill="currentColor" class="text-muted-foreground/40" />
+      <path d="M 22.5 83 L 22.5 70 L 32.5 73 L 32.5 85" fill="none" stroke="currentColor" stroke-width="0.8" class="text-muted-foreground/40" />
+      <circle cx="32.5" cy="85" r="2.5" fill="currentColor" class="text-muted-foreground/40" />
+      <circle cx="60" cy="90" r="2.5" fill="currentColor" class="text-muted-foreground/40" />
+      <path d="M 62.5 90 L 62.5 77" fill="none" stroke="currentColor" stroke-width="0.8" class="text-muted-foreground/40" />
+      <circle cx="55" cy="50" r="20" fill="var(--card)" stroke="currentColor" stroke-width="1.5" class="text-border" />
+      
+      <g id="face-active" class="hidden">
+        <path d="M 44 48 Q 48 44 52 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-foreground" />
+        <path d="M 58 48 Q 62 44 66 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-foreground" />
+        <path d="M 51 54 Q 55 56 57 54 Q 59 56 62 54" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" class="text-foreground" />
+      </g>
+      
+      <g id="face-inactive">
+        <path d="M 44 48 L 51 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-foreground" />
+        <path d="M 58 48 L 65 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="text-foreground" />
+        <path d="M 51 54 Q 55 52 58 54" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" class="text-foreground" />
+      </g>
+      
+      <path d="M 37 45 A 22 22 0 0 1 73 45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" class="text-foreground" />
+      <rect x="31" y="40" width="7" height="15" rx="3.5" fill="currentColor" class="text-foreground" transform="rotate(-15 34.5 47.5)" />
+      <rect x="72" y="40" width="7" height="15" rx="3.5" fill="currentColor" class="text-foreground" transform="rotate(15 75.5 47.5)" />
+    </svg>
+  </div>
+
+  <div class="flex flex-row gap-4 items-center">
+    <div id="spotify-album-art-container" class="size-14 shrink-0 rounded-lg bg-muted/50 overflow-hidden border border-border flex items-center justify-center relative shadow-sm">
+      <Icon id="spotify-logo-fallback" name="simple-icons:spotify" class="size-7 text-[#1ED760] opacity-80" />
+      <img id="spotify-album-art" class="hidden size-full object-cover animate-pulse-subtle" src="" alt="Album Art" />
+    </div>
+
+    <div class="grow min-w-0 pr-28 flex flex-col justify-center text-left">
+      <div class="flex items-center gap-1.5 mb-1">
+        <div id="spotify-eq" class="hidden items-end gap-[2px] h-3 w-3.5 shrink-0">
+          <span class="w-[2.5px] bg-[#1ED760] rounded-full animate-eq-bar-1" style="animation-delay: 0.1s"></span>
+          <span class="w-[2.5px] bg-[#1ED760] rounded-full animate-eq-bar-2" style="animation-delay: 0.3s"></span>
+          <span class="w-[2.5px] bg-[#1ED760] rounded-full animate-eq-bar-3" style="animation-delay: 0.2s"></span>
+        </div>
+        <span id="spotify-header" class="text-[10px] font-bold tracking-wider text-muted-foreground">Offline</span>
+      </div>
+
+      <div class="min-w-0 flex flex-col sm:flex-row sm:items-baseline sm:gap-x-2">
+        <h3 id="spotify-title" class="text-sm font-bold truncate text-foreground leading-tight">
+          Not listening
+        </h3>
+        <p id="spotify-artist" class="text-xs text-muted-foreground truncate leading-snug">
+          Offline
+        </p>
+      </div>
+
+      <div id="spotify-progress-container" class="hidden mt-1.5 min-w-0 max-w-[200px]">
+        <div class="w-full h-[3px] bg-muted rounded-full overflow-hidden">
+          <div id="spotify-progress-bar" class="h-full bg-[#1ED760] w-0 transition-all duration-300 ease-out"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a 
+    id="spotify-link" 
+    href="#" 
+    target="_blank" 
+    rel="noopener noreferrer"
+    class="absolute bottom-3 right-4 flex size-8 items-center justify-center rounded-full bg-muted/60 text-foreground transition-all duration-300 hover:bg-[#1ED760] hover:text-black shadow-xs hover:scale-105"
+  >
+    <Icon name="lucide:arrow-up-right" class="size-3.5" />
+  </a>
+</div>
+
+<style>
+  @keyframes eq-1 {
+    0%, 100% { height: 3px; }
+    50% { height: 12px; }
+  }
+  @keyframes eq-2 {
+    0%, 100% { height: 9px; }
+    50% { height: 3px; }
+  }
+  @keyframes eq-3 {
+    0%, 100% { height: 6px; }
+    50% { height: 14px; }
+  }
+  .animate-eq-bar-1 { animation: eq-1 0.8s ease-in-out infinite; }
+  .animate-eq-bar-2 { animation: eq-2 0.7s ease-in-out infinite; }
+  .animate-eq-bar-3 { animation: eq-3 0.9s ease-in-out infinite; }
+</style>
+
+<script>
+  declare global {
+    interface Window {
+      spotifyInterval?: number;
+      spotifyProgressInterval?: number;
+    }
+  }
+
+  const initSpotify = () => {
+    if (window.spotifyInterval) clearInterval(window.spotifyInterval);
+    if (window.spotifyProgressInterval) clearInterval(window.spotifyProgressInterval);
+
+    const elements = {
+      card: document.getElementById('spotify-presence'),
+      albumArt: document.getElementById('spotify-album-art') as HTMLImageElement | null,
+      logoFallback: document.getElementById('spotify-logo-fallback'),
+      header: document.getElementById('spotify-header'),
+      eq: document.getElementById('spotify-eq'),
+      title: document.getElementById('spotify-title'),
+      artist: document.getElementById('spotify-artist'),
+      album: document.getElementById('spotify-album'),
+      progressContainer: document.getElementById('spotify-progress-container'),
+      progressBar: document.getElementById('spotify-progress-bar'),
+      timeCurrent: document.getElementById('spotify-time-current'),
+      timeTotal: document.getElementById('spotify-time-total'),
+      link: document.getElementById('spotify-link') as HTMLAnchorElement | null,
+      faceActive: document.getElementById('face-active'),
+      faceInactive: document.getElementById('face-inactive')
+    }
+
+    const discordId = elements.card?.dataset.discordId
+    if (!discordId) return;
+
+    let trackStart = 0;
+    let trackEnd = 0;
+
+    const formatTime = (ms: number) => {
+      const seconds = Math.floor((ms / 1000) % 60);
+      const minutes = Math.floor((ms / (1000 * 60)) % 60);
+      return `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+    };
+
+    const updateProgressBar = () => {
+      if (!trackStart || !trackEnd) return;
+      const elapsed = Math.max(0, Math.min(Date.now() - trackStart, trackEnd - trackStart));
+      const percentage = (elapsed / (trackEnd - trackStart)) * 100;
+      
+      if (elements.progressBar) elements.progressBar.style.width = `${percentage}%`;
+      if (elements.timeCurrent) elements.timeCurrent.textContent = formatTime(elapsed);
+    };
+
+    const startProgressTracker = (start: number, end: number) => {
+      trackStart = start;
+      trackEnd = end;
+      if (elements.timeTotal) elements.timeTotal.textContent = formatTime(end - start);
+      
+      if (window.spotifyProgressInterval) clearInterval(window.spotifyProgressInterval);
+      updateProgressBar();
+      window.spotifyProgressInterval = setInterval(updateProgressBar, 1000) as unknown as number;
+    };
+
+    const stopProgressTracker = () => {
+      if (window.spotifyProgressInterval) clearInterval(window.spotifyProgressInterval);
+      trackStart = 0;
+      trackEnd = 0;
+    };
+
+    const cacheState = (song: string, artist: string, albumName: string, albumArtUrl: string, trackId: string) => {
+      const data = { song, artist, album: albumName, albumArtUrl, trackId };
+      localStorage.setItem('spotify-last-played', JSON.stringify(data));
+    };
+
+    const getCachedState = () => {
+      const saved = localStorage.getItem('spotify-last-played');
+      if (!saved) return null;
+      try {
+        return JSON.parse(saved);
+      } catch {
+        return null;
+      }
+    };
+
+    const renderActiveState = (spotify: any) => {
+      elements.faceActive?.classList.remove('hidden');
+      elements.faceInactive?.classList.add('hidden');
+
+      if (elements.albumArt) {
+        elements.albumArt.src = spotify.album_art_url;
+        elements.albumArt.classList.remove('hidden');
+      }
+      elements.logoFallback?.classList.add('hidden');
+
+      if (elements.header) {
+        elements.header.textContent = 'Pasha Currently Listening';
+        elements.header.className = 'text-[10px] font-bold text-green-500';
+      }
+      
+      elements.eq?.classList.remove('hidden');
+      elements.eq?.classList.add('flex');
+
+      if (elements.title) elements.title.textContent = spotify.song;
+      if (elements.artist) elements.artist.textContent = `by ${spotify.artist}`;
+      if (elements.album) elements.album.textContent = `on ${spotify.album}`;
+      elements.progressContainer?.classList.remove('hidden');
+
+      if (elements.link) {
+        elements.link.href = `https://open.spotify.com/track/${spotify.track_id}`;
+        elements.link.classList.remove('pointer-events-none', 'opacity-50');
+      }
+
+      startProgressTracker(spotify.timestamps.start, spotify.timestamps.end);
+    };
+
+    const renderOfflineState = () => {
+      const lastPlayed = getCachedState() || {
+        song: 'Illuminated Coral Palace',
+        artist: 'HOYO-MiX',
+        album: 'Genshin Impact - Islands of the Lost and Forgotten',
+        albumArtUrl: 'https://i.scdn.co/image/ab67616d0000b273b7a8d5bf30cd295c52c6b3e1',
+        trackId: '6U43eYQWfTus0xomA3M2Lp'
+      };
+
+      elements.faceActive?.classList.add('hidden');
+      elements.faceInactive?.classList.remove('hidden');
+
+      if (elements.albumArt) {
+        elements.albumArt.src = lastPlayed.albumArtUrl;
+        elements.albumArt.classList.remove('hidden');
+      }
+      elements.logoFallback?.classList.add('hidden');
+
+      if (elements.header) {
+        elements.header.textContent = 'Last played...';
+        elements.header.className = 'text-[10px] font-bold tracking-wider text-muted-foreground';
+      }
+
+      elements.eq?.classList.add('hidden');
+      elements.eq?.classList.remove('flex');
+
+      if (elements.title) elements.title.textContent = lastPlayed.song;
+      if (elements.artist) elements.artist.textContent = `by ${lastPlayed.artist}`;
+      if (elements.album) elements.album.textContent = `on ${lastPlayed.album}`;
+      elements.progressContainer?.classList.add('hidden');
+
+      if (elements.link) {
+        elements.link.href = `https://open.spotify.com/track/${lastPlayed.trackId}`;
+        elements.link.classList.remove('pointer-events-none', 'opacity-50');
+      }
+
+      stopProgressTracker();
+    };
+
+    const fetchPresence = async () => {
+      try {
+        const res = await fetch(`https://api.lanyard.rest/v1/users/${discordId}`);
+        const json = await res.json();
+        if (json.success) {
+          const data = json.data;
+          if (data.listening_to_spotify && data.spotify) {
+            const sp = data.spotify;
+            cacheState(sp.song, sp.artist, sp.album, sp.album_art_url, sp.track_id);
+            renderActiveState(sp);
+          } else {
+            renderOfflineState();
+          }
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    fetchPresence();
+    window.spotifyInterval = setInterval(fetchPresence, 8000) as unknown as number;
+  };
+
+  document.addEventListener('astro:page-load', initSpotify);
+</script>

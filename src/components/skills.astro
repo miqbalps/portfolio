@@ -1,0 +1,87 @@
+---
+import { Icon } from 'astro-icon/components'
+
+const skills = [
+  {
+    name: 'React',
+    color: '#61DAFB',
+    icon: 'simple-icons:react',
+  },
+  {
+    name: 'Next.js',
+    color: '#a1a1aa',
+    icon: 'simple-icons:nextdotjs',
+  },
+  {
+    name: 'TypeScript',
+    color: '#3178C6',
+    icon: 'simple-icons:typescript',
+  },
+  {
+    name: 'JavaScript',
+    color: '#F7DF1E',
+    icon: 'simple-icons:javascript',
+  },
+  {
+    name: 'Python',
+    color: '#3776AB',
+    icon: 'simple-icons:python',
+  },
+  {
+    name: 'Vite',
+    color: '#646CFF',
+    icon: 'simple-icons:vite',
+  },
+  {
+    name: 'Laravel',
+    color: '#FF2D20',
+    icon: 'simple-icons:laravel',
+  },
+  {
+    name: 'PHP',
+    color: '#777BB4',
+    icon: 'simple-icons:php',
+  },
+  {
+    name: 'MySQL',
+    color: '#4479A1',
+    icon: 'simple-icons:mysql',
+  },
+  {
+    name: 'Git',
+    color: '#F05032',
+    icon: 'simple-icons:git',
+  },
+]
+---
+
+<div class="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+  {
+    skills.map((skill) => (
+      <div
+        class="group flex items-center gap-x-2 rounded-lg border border-border bg-card p-2 transition-all duration-300 hover:scale-[1.02] hover:border-[var(--brand-color)] hover:shadow-[0_0_15px_-3px_var(--brand-glow)]"
+        style={`--brand-color: ${skill.color}; --brand-glow: ${skill.color}40;`}
+      >
+        <div 
+          class="flex size-8 shrink-0 items-center justify-center rounded-md bg-muted/50 transition-all duration-300 group-hover:bg-[var(--brand-bg)]"
+          style={`--brand-bg: ${skill.color}15;`}
+        >
+          <div 
+            class="opacity-70 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 flex items-center justify-center size-5"
+            style={`color: ${skill.color};`}
+          >
+            <Icon 
+              name={skill.icon}
+              class="size-5"
+            />
+          </div>
+        </div>
+        <div class="min-w-0">
+          <h3 class="text-xs font-medium truncate transition-colors duration-300 group-hover:text-foreground">
+            {skill.name}
+          </h3>
+        </div>
+      </div>
+    ))
+  }
+</div>

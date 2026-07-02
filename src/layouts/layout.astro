@@ -19,13 +19,13 @@ const { class: className } = Astro.props
 
 <!doctype html>
 <html
-  class="bg-background text-foreground scheme-light-dark"
+  class="text-foreground scheme-light-dark"
   lang={SITE.locale}
 >
   <Head>
     <slot name="head" />
   </Head>
-  <body class="flex h-fit min-h-screen flex-col gap-y-6 font-mono">
+  <body class="flex h-fit min-h-screen flex-col gap-y-6 font-sans">
     <Background variant="particles" color="#000000" class="block max-h-screen" />
     <Background variant="particles" color="#ffffff" class="hidden dark:block" />
     <header
@@ -44,3 +44,47 @@ const { class: className } = Astro.props
     <CustomCursor />
   </body>
 </html>
+
+<script>
+  import { gsap } from 'gsap'
+  import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+  gsap.registerPlugin(ScrollTrigger)
+
+  const initAnimations = () => {
+    ScrollTrigger.getAll().forEach(t => t.kill())
+
+    const path = window.location.pathname
+    const isBlogDetail = path.startsWith('/blog/') && !/^\/blog\/\d+$/.test(path)
+    if (isBlogDetail) return
+
+    const sections = document.querySelectorAll('main > section, main > div, main > ul')
+
+    sections.forEach((section, index) => {
+      const isNearTop = index === 0 && section.getBoundingClientRect().top < window.innerHeight
+
+      if (isNearTop) {
+        gsap.from(section, {
+          opacity: 0,
+          y: 20,
+          duration: 0.8,
+          ease: 'power2.out'
+        })
+      } else {
+        gsap.from(section, {
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: section,
+            start: 'top 85%',
+            toggleActions: 'play none none none'
+          }
+        })
+      }
+    })
+  }
+
+  document.addEventListener('astro:page-load', initAnimations)
+</script>

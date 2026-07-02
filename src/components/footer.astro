@@ -2,19 +2,24 @@
 import { SOCIAL_LINKS } from '@/consts'
 import Link from './link.astro'
 import SocialIcons from './social-icons.astro'
+import SpotifyPresence from './spotify-presence.astro'
+
+const discordId = '852833193887268885'
 ---
 
-<footer
-  class="mx-auto mb-8 flex w-full max-w-3xl flex-col items-center justify-center gap-y-2 px-4 sm:mb-4 sm:flex-row sm:justify-between"
->
-  <div class="flex flex-wrap items-center justify-center gap-x-2 text-center">
-    <span class="text-muted-foreground text-sm">
-      &copy; {new Date().getFullYear()} <Link
-        href="https://github.com/miqbalps"
-        class="text-foreground"
-        external>miqbalps</Link
-      >. All rights reserved.
-    </span>
+<footer class="mx-auto mb-8 flex w-full max-w-3xl flex-col gap-y-4 px-4 sm:mb-4">
+  <div class="flex flex-col items-center justify-center gap-y-2 sm:flex-row sm:justify-between border-t border-border pt-4">
+    <div class="flex flex-wrap items-center justify-center gap-x-2 text-center">
+      <span class="text-muted-foreground text-sm">
+        &copy; {new Date().getFullYear()} <Link
+          href="https://github.com/miqbalps"
+          class="text-foreground"
+          external>miqbalps</Link
+        >. All rights reserved.
+      </span>
+    </div>
+    <SocialIcons links={SOCIAL_LINKS} />
   </div>
-  <SocialIcons links={SOCIAL_LINKS} />
+
+  <SpotifyPresence discordId={discordId} />
 </footer>
