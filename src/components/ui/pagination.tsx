@@ -58,7 +58,7 @@ function PaginationLink({
       data-disabled={isDisabled}
       className={cn(
         buttonVariants({
-          variant: isActive ? 'outline' : 'ghost',
+          variant: isActive ? 'default' : 'ghost',
           size,
         }),
         isDisabled && 'pointer-events-none opacity-50',

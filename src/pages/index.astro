@@ -1,62 +1,88 @@
 ---
-import BlogCard from '@/components/blog-card.astro'
 import Link from '@/components/link.astro'
 import PageHead from '@/components/page-head.astro'
+import ProjectCard from '@/components/project-card.astro'
+import Skills from '@/components/skills.astro'
 import { buttonVariants } from '@/components/ui/button'
-import { SITE } from '@/consts'
+import { Icon } from 'astro-icon/components'
 import Layout from '@/layouts/layout.astro'
-import { getRecentPosts } from '@/lib/data-utils'
+import { getAllProjects } from '@/lib/data-utils'
 
-const blog = await getRecentPosts(SITE.featuredPostCount)
+const projects = (await getAllProjects()).slice(0, 2)
+
+const profileImage = 'https://github.com/miqbalps.png'
 ---
 
 <Layout class="max-w-3xl">
   <PageHead slot="head" title="Home" />
-  <section class="rounded-lg border">
-    <div class="flex flex-col space-y-1.5 p-6">
-      <h3 class="text-2xl leading-none font-medium">Hi, I'm Pasha.</h3>
-      <p class="text-muted-foreground text-sm">
-        <Link href="https://github.com/miqbalps" external underline>
-          @miqbalps
-        </Link>
-        (⌐■_■)
-      </p>
-    </div>
-    <div class="p-6 pt-0">
-      <p class="text-muted-foreground mb-2 text-sm">
-        I'm a undergraduate who specializes in front-end and back-end development with a passion for creating efficient and user-friendly web applications. 
-      </p>
-      <p class="text-muted-foreground text-sm">
-        This is my personal website where I showcase my stuff and share my thoughts on web development. For more about me, check out the <Link href="/about" underline>About page</Link>.
-      </p>
+  <section id="bio-section" class="rounded-lg border p-6">
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+      <img
+        src={profileImage}
+        alt="Pasha's Profile Picture"
+        class="size-24 rounded-full border-2 border-border object-cover shadow-xs transition-transform duration-300 hover:scale-105 shrink-0"
+      />
+      <div class="flex flex-col space-y-3 text-center sm:text-left">
+        <div>
+          <h3 class="text-2xl font-medium leading-none">Hi, I'm Pasha.</h3>
+          <p class="text-muted-foreground text-sm mt-1.5">
+            <Link href="https://github.com/miqbalps" external underline>
+              @miqbalps
+            </Link>
+            (⌐■_■)
+          </p>
+        </div>
+        <p class="text-muted-foreground text-sm">
+          I'm an undergraduate who specializes in front-end and back-end development with a passion for creating efficient and user-friendly web applications. 
+        </p>
+        <p class="text-muted-foreground text-sm">
+          This is my personal website where I showcase my stuff and share my thoughts on web development. For more about me, check out the <Link href="/about" underline>About page</Link>.
+        </p>
+      </div>
     </div>
   </section>
-  <section class="flex flex-col gap-y-4">
-    <h2 class="text-2xl font-medium">Latest posts</h2>
-    <ul class="flex flex-col gap-y-4">
+
+  <section id="skills-section" class="flex flex-col gap-y-4">
+    <h2 class="text-2xl font-medium">Skills</h2>
+    <Skills />
+  </section>
+
+  <section id="recent-works-section" class="flex flex-col gap-y-4">
+    <h2 class="text-2xl font-medium">Recent works</h2>
+    <div class="flex flex-col gap-4">
       {
-        blog.map((post) => (
-          <li>
-            <BlogCard entry={post} />
-          </li>
+        projects.map((project) => (
+          <ProjectCard project={project} />
         ))
       }
-    </ul>
+    </div>
     <div class="flex justify-center">
       {
-        blog.length > 0 ? (
+        projects.length > 0 ? (
           <Link
-            href="/blog"
+            href="/work"
             class={buttonVariants({ variant: 'outline' })}
           >
-            View all posts
+            View all works
           </Link>
         ) : (
           <p class="text-muted-foreground">
-            No posts yet.
+            No projects yet.
           </p>
         )  
       }
+    </div>
+  </section>
+
+  <section id="contact-section" class="flex flex-col items-center justify-center text-center py-10 gap-y-4">
+    <h2 class="text-3xl font-bold tracking-tight text-foreground max-w-xl">
+      Want to chat? Just shoot me an email at
+    </h2>
+    <div class="flex items-center gap-x-2.5 mt-2">
+      <Icon name="lucide:mail" class="size-5 text-muted-foreground" />
+      <Link href="mailto:iqbalpasha.me@gmail.com" underline class="font-medium text-foreground hover:text-primary transition-colors text-lg">
+        iqbalpasha.me@gmail.com
+      </Link>
     </div>
   </section>
 </Layout>
